@@ -3,7 +3,6 @@
 x64/
 Debug/
 Release/
-*.sln
 *.vcxproj
 *.vcxproj.filters
 *.vcxproj.user
