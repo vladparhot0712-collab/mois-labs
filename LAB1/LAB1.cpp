@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <fstream>
 #include <iomanip>
 #include <locale.h>
@@ -6,7 +6,7 @@
 #include <ctime>
 using namespace std;
 
-// СОЗДАНИЕ И УДАЛЕНИЕ МАТРИЦЫ СМЕЖНОСТИ
+// РЎРћР—Р”РђРќРР• Р РЈР”РђР›Р•РќРР• РњРђРўР РР¦Р« РЎРњР•Р–РќРћРЎРўР
 int** createAdjMatrix(int n) {
     int** matrix = new int* [n];
     for (int i = 0; i < n; i++) {
@@ -25,7 +25,7 @@ void deleteAdjMatrix(int** matrix, int n) {
     delete[] matrix;
 }
 
-// ПОСТРОЕНИЕ МАТРИЦЫ ИНЦИДЕНТНОСТИ
+// РџРћРЎРўР РћР•РќРР• РњРђРўР РР¦Р« РРќР¦РР”Р•РќРўРќРћРЎРўР
 void buildIncidenceMatrix(int** incMatrix, int n, int m, int* edgesU, int* edgesV) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
@@ -38,7 +38,7 @@ void buildIncidenceMatrix(int** incMatrix, int n, int m, int* edgesU, int* edges
     }
 }
 
-// ПОИСК В ГЛУБИНУ (DFS)
+// РџРћРРЎРљ Р’ Р“Р›РЈР‘РРќРЈ (DFS)
 void dfs(int start, bool visited[], int** graph, int n) {
     int* stack = new int[n];
     int top = 0;
@@ -62,7 +62,7 @@ void dfs(int start, bool visited[], int** graph, int n) {
     delete[] stack;
 }
 
-// ПОИСК В ШИРИНУ (BFS)
+// РџРћРРЎРљ Р’ РЁРР РРќРЈ (BFS)
 void bfs(int start, bool visited[], int** graph, int n) {
     int* queue = new int[n];
     int head = 0;
@@ -87,7 +87,7 @@ void bfs(int start, bool visited[], int** graph, int n) {
     delete[] queue;
 }
 
-// ПОДСЧЁТ КОМПОНЕНТ СВЯЗНОСТИ
+// РџРћР”РЎР§РЃРў РљРћРњРџРћРќР•РќРў РЎР’РЇР—РќРћРЎРўР
 int countComponentsDFS(int** graph, int n) {
     bool* visited = new bool[n];
     for (int i = 0; i < n; i++) visited[i] = false;
@@ -118,11 +118,11 @@ int countComponentsBFS(int** graph, int n) {
     return count;
 }
 
-// ЗАПУСК ОДНОГО ТЕСТА
+// Р—РђРџРЈРЎРљ РћР”РќРћР“Рћ РўР•РЎРўРђ
 void runTestFromFile(const char* filename, ofstream& fout) {
     ifstream input(filename);
     if (!input.is_open()) {
-        cerr << "Не удалось открыть файл: " << filename << endl;
+        cerr << "РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р»: " << filename << endl;
         return;
     }
 
@@ -151,26 +151,26 @@ void runTestFromFile(const char* filename, ofstream& fout) {
     int compBFS = countComponentsBFS(graph, n);
     double timeBFS = (double)(clock() - t0) / CLOCKS_PER_SEC;
 
-    // В КОНСОЛЬ
-    cout << "Тест: " << filename
-        << " | Вершин: " << n
-        << ", Рёбер: " << m
-        << " | Компонент (DFS): " << compDFS
+    // Р’ РљРћРќРЎРћР›Р¬
+    cout << "РўРµСЃС‚: " << filename
+        << " | Р’РµСЂС€РёРЅ: " << n
+        << ", Р С‘Р±РµСЂ: " << m
+        << " | РљРѕРјРїРѕРЅРµРЅС‚ (DFS): " << compDFS
         << ", (BFS): " << compBFS
-        << " | Время (DFS): " << timeDFS << " с"
-        << ", (BFS): " << timeBFS << " с" << endl;
+        << " | Р’СЂРµРјСЏ (DFS): " << timeDFS << " СЃ"
+        << ", (BFS): " << timeBFS << " СЃ" << endl;
 
-    // В ФАЙЛ
+    // Р’ Р¤РђР™Р›
     fout << "==================" << endl;
-    fout << "Тест из файла: " << filename << endl;
-    fout << "Вершин: " << n << ", Рёбер: " << m << endl;
-    fout << "Компонент связности (DFS): " << compDFS << endl;
-    fout << "Компонент связности (BFS): " << compBFS << endl;
-    fout << "Время выполнения (DFS): " << timeDFS << " с" << endl;
-    fout << "Время выполнения (BFS): " << timeBFS << " с" << endl;
+    fout << "РўРµСЃС‚ РёР· С„Р°Р№Р»Р°: " << filename << endl;
+    fout << "Р’РµСЂС€РёРЅ: " << n << ", Р С‘Р±РµСЂ: " << m << endl;
+    fout << "РљРѕРјРїРѕРЅРµРЅС‚ СЃРІСЏР·РЅРѕСЃС‚Рё (DFS): " << compDFS << endl;
+    fout << "РљРѕРјРїРѕРЅРµРЅС‚ СЃРІСЏР·РЅРѕСЃС‚Рё (BFS): " << compBFS << endl;
+    fout << "Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ (DFS): " << timeDFS << " СЃ" << endl;
+    fout << "Р’СЂРµРјСЏ РІС‹РїРѕР»РЅРµРЅРёСЏ (BFS): " << timeBFS << " СЃ" << endl;
 
-    // Матрица смежности
-    fout << "\nМатрица смежности:" << endl;
+    // РњР°С‚СЂРёС†Р° СЃРјРµР¶РЅРѕСЃС‚Рё
+    fout << "\nРњР°С‚СЂРёС†Р° СЃРјРµР¶РЅРѕСЃС‚Рё:" << endl;
     fout << setw(5) << " ";
     for (int j = 0; j < n; j++) {
         fout << setw(4) << j + 1;
@@ -185,7 +185,7 @@ void runTestFromFile(const char* filename, ofstream& fout) {
         fout << endl;
     }
 
-    // Матрица инцидентности
+    // РњР°С‚СЂРёС†Р° РёРЅС†РёРґРµРЅС‚РЅРѕСЃС‚Рё
     if (m > 0) {
         int** incMatrix = new int* [n];
         for (int i = 0; i < n; i++) {
@@ -193,7 +193,7 @@ void runTestFromFile(const char* filename, ofstream& fout) {
         }
         buildIncidenceMatrix(incMatrix, n, m, edgesU, edgesV);
 
-        fout << "\nМатрица инцидентности:" << endl;
+        fout << "\nРњР°С‚СЂРёС†Р° РёРЅС†РёРґРµРЅС‚РЅРѕСЃС‚Рё:" << endl;
         fout << setw(5) << " ";
         for (int j = 0; j < m; j++) {
             string label = "e" + to_string(j + 1);
@@ -215,7 +215,7 @@ void runTestFromFile(const char* filename, ofstream& fout) {
         delete[] incMatrix;
     }
     else {
-        fout << "\nМатрица инцидентности: пуста (нет рёбер)." << endl;
+        fout << "\nРњР°С‚СЂРёС†Р° РёРЅС†РёРґРµРЅС‚РЅРѕСЃС‚Рё: РїСѓСЃС‚Р° (РЅРµС‚ СЂС‘Р±РµСЂ)." << endl;
     }
 
     fout << "========================" << endl;
@@ -226,9 +226,9 @@ void runTestFromFile(const char* filename, ofstream& fout) {
     deleteAdjMatrix(graph, n);
 }
 
-// СОЗДАНИЕ ТЕСТОВЫХ ФАЙЛОВ
+// РЎРћР—Р”РђРќРР• РўР•РЎРўРћР’Р«РҐ Р¤РђР™Р›РћР’
 void createTestFiles() {
-    // Тест 1: Граф из Варианта 6 (9 вершин, 9 рёбер)
+    // РўРµСЃС‚ 1: Р“СЂР°С„ РёР· Р’Р°СЂРёР°РЅС‚Р° 6 (9 РІРµСЂС€РёРЅ, 9 СЂС‘Р±РµСЂ)
     ofstream test1("test1.txt");
     test1 << "9 9" << endl;
     test1 << "1 2" << endl << "1 3" << endl << "1 4" << endl;
@@ -236,32 +236,32 @@ void createTestFiles() {
     test1 << "5 6" << endl << "6 7" << endl << "8 9" << endl;
     test1.close();
 
-    // Тест 2: Полный граф
+    // РўРµСЃС‚ 2: РџРѕР»РЅС‹Р№ РіСЂР°С„
     ofstream test2("test2.txt");
     test2 << "4 6" << endl;
     test2 << "1 2" << endl << "1 3" << endl << "1 4" << endl;
     test2 << "2 3" << endl << "2 4" << endl << "3 4" << endl;
     test2.close();
 
-    // Тест 3: Пустой граф (5 вершин, 0 рёбер)
+    // РўРµСЃС‚ 3: РџСѓСЃС‚РѕР№ РіСЂР°С„ (5 РІРµСЂС€РёРЅ, 0 СЂС‘Р±РµСЂ)
     ofstream test3("test3.txt");
     test3 << "5 0" << endl;
     test3.close();
 
-    // Тест 4: Цепочка из 5 вершин
+    // РўРµСЃС‚ 4: Р¦РµРїРѕС‡РєР° РёР· 5 РІРµСЂС€РёРЅ
     ofstream test4("test4.txt");
     test4 << "5 4" << endl;
     test4 << "1 2" << endl << "2 3" << endl << "3 4" << endl << "4 5" << endl;
     test4.close();
 
-    // Тест 5: Два отдельных треугольника
+    // РўРµСЃС‚ 5: Р”РІР° РѕС‚РґРµР»СЊРЅС‹С… С‚СЂРµСѓРіРѕР»СЊРЅРёРєР°
     ofstream test5("test5.txt");
     test5 << "6 6" << endl;
     test5 << "1 2" << endl << "2 3" << endl << "1 3" << endl;
     test5 << "4 5" << endl << "5 6" << endl << "4 6" << endl;
     test5.close();
 
-    // Тест 6: 30 вершин, 15 рёбер (15 изолированных пар)
+    // РўРµСЃС‚ 6: 30 РІРµСЂС€РёРЅ, 15 СЂС‘Р±РµСЂ (15 РёР·РѕР»РёСЂРѕРІР°РЅРЅС‹С… РїР°СЂ)
     ofstream test6("test6.txt");
     test6 << "30 15" << endl;
     for (int i = 1; i <= 29; i += 2) {
@@ -269,7 +269,7 @@ void createTestFiles() {
     }
     test6.close();
 
-    // Тест 7: 30 вершин, 30 рёбер (3 компоненты по 10 вершин)
+    // РўРµСЃС‚ 7: 30 РІРµСЂС€РёРЅ, 30 СЂС‘Р±РµСЂ (3 РєРѕРјРїРѕРЅРµРЅС‚С‹ РїРѕ 10 РІРµСЂС€РёРЅ)
     ofstream test7("test7.txt");
     test7 << "30 30" << endl;
     for (int comp = 0; comp < 3; comp++) {
@@ -281,7 +281,7 @@ void createTestFiles() {
     }
     test7.close();
 
-    // Тест 8: 100 вершин (цепочка)
+    // РўРµСЃС‚ 8: 100 РІРµСЂС€РёРЅ (С†РµРїРѕС‡РєР°)
     ofstream test8("test8.txt");
     test8 << "100 99" << endl;
     for (int i = 1; i <= 99; i++) {
@@ -289,7 +289,7 @@ void createTestFiles() {
     }
     test8.close();
 
-    // Тест 9: 200 вершин (20 компонент по 10 вершин)
+    // РўРµСЃС‚ 9: 200 РІРµСЂС€РёРЅ (20 РєРѕРјРїРѕРЅРµРЅС‚ РїРѕ 10 РІРµСЂС€РёРЅ)
     ofstream test9("test9.txt");
     test9 << "200 200" << endl;
     for (int comp = 0; comp < 20; comp++) {
@@ -301,7 +301,7 @@ void createTestFiles() {
     }
     test9.close();
 
-    // Тест 10: 300 вершин (звезда + изолированные)
+    // РўРµСЃС‚ 10: 300 РІРµСЂС€РёРЅ (Р·РІРµР·РґР° + РёР·РѕР»РёСЂРѕРІР°РЅРЅС‹Рµ)
     ofstream test10("test10.txt");
     test10 << "300 299" << endl;
     for (int i = 2; i <= 300; i++) {
@@ -309,10 +309,10 @@ void createTestFiles() {
     }
     test10.close();
 
-    cout << "Все тестовые файлы успешно созданы." << endl << endl;
+    cout << "Р’СЃРµ С‚РµСЃС‚РѕРІС‹Рµ С„Р°Р№Р»С‹ СѓСЃРїРµС€РЅРѕ СЃРѕР·РґР°РЅС‹." << endl << endl;
 }
 
-// ГЛАВНАЯ ФУНКЦИЯ
+// Р“Р›РђР’РќРђРЇ Р¤РЈРќРљР¦РРЇ
 int main() {
     setlocale(LC_ALL, "Russian");
 
@@ -320,11 +320,11 @@ int main() {
 
     ofstream fout("result.txt");
     if (!fout.is_open()) {
-        cerr << "Не могу открыть result.txt" << endl;
+        cerr << "РќРµ РјРѕРіСѓ РѕС‚РєСЂС‹С‚СЊ result.txt" << endl;
         return 1;
     }
 
-    cout << "===== КРАТКАЯ СВОДКА =====" << endl << endl;
+    cout << "===== РљР РђРўРљРђРЇ РЎР’РћР”РљРђ =====" << endl << endl;
 
     runTestFromFile("test1.txt", fout);
     runTestFromFile("test2.txt", fout);
@@ -339,6 +339,6 @@ int main() {
 
     fout.close();
 
-    cout << "\nПолные результаты записаны в result.txt" << endl;
+    cout << "\nРџРѕР»РЅС‹Рµ СЂРµР·СѓР»СЊС‚Р°С‚С‹ Р·Р°РїРёСЃР°РЅС‹ РІ result.txt" << endl;
     return 0;
 }
